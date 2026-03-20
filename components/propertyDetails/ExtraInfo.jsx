@@ -19,10 +19,19 @@ export default function ExtraInfo({ property }) {
       <div className="content">
         <p className="description text-1">
           {property.description ||
-            `${property.title}, developed by Bindals Property Hub, offers ready-to-move-in ${property.beds} BHK apartments. Price: ${formatPrice(property.price)}.`}
+            `${property.title}, developed by Bindals Property Hub, offers ready-to-move-in ${property.beds} BHK apartments.${
+              typeof property.price === "string" && property.price.toLowerCase().includes("request")
+                ? ""
+                : ` Price: ${formatPrice(property.price)}.`
+            }`}
         </p>
-        <a href="#" className="tf-btn-link style-hover-rotate">
-        </a>
+        {property.highlights && property.highlights.length > 0 && (
+          <ul className="text-1" style={{ marginTop: 12, paddingLeft: 20 }}>
+            {property.highlights.map((h, i) => (
+              <li key={i} style={{ marginBottom: 4 }}>{h}</li>
+            ))}
+          </ul>
+        )}
       </div>
       <div className="box">
         <ul>

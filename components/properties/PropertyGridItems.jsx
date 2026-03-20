@@ -11,7 +11,7 @@ export default function PropertyGridItems({ properties: propsList, showItems }) 
     <>
       {displayed.map((property) => (
         <div className="box-house hover-img" key={property.id}>
-          <div className="image-wrap" style={{ maxHeight: 350, overflow: "hidden" }}>
+          <div className="image-wrap" style={{ maxHeight: 250, overflow: "hidden" }}>
             <Link href={`/property-detail-v1/${property.id}`}>
               <Image
                 className="lazyload"
@@ -19,10 +19,15 @@ export default function PropertyGridItems({ properties: propsList, showItems }) 
                 src={property.imageSrc}
                 width={600}
                 height={401}
-                style={{ objectFit: "cover", minHeight: 350, maxHeight: 350, width: "100%" }}
+                style={{ objectFit: "cover", minHeight: 250, maxHeight: 250, width: "100%" }}
               />
             </Link>
             <ul className="box-tag flex gap-8">
+              {property.isNew && (
+                <li className="flat-tag text-4 fw-6 text_white" style={{ background: "#28a745" }}>
+                  New
+                </li>
+              )}
               <li className="flat-tag text-4 bg-main fw-6 text_white">
                 Featured
               </li>
@@ -58,11 +63,11 @@ export default function PropertyGridItems({ properties: propsList, showItems }) 
                 <span>{property.baths}</span>Baths
               </li>
               <li className="text-1 flex">
-                <span>{property.sqft}</span>Sqft
+                <span>{property.sqYards || property.sqft}</span>{property.sqYards ? "Sq.Yd." : "Sqft"}
               </li>
             </ul>
             <div className="bot flex justify-between items-center">
-              <h5 className="price">&#8377;{property.price}</h5>
+              <h5 className="price">{String(property.price).toLowerCase().includes("request") ? property.price : `₹${property.price}`}</h5>
               <div className="wrap-btn flex">
                 <a href="#" className="compare flex gap-8 items-center text-1">
                   <i className="icon-compare" />
