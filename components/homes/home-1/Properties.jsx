@@ -2,7 +2,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import SplitTextAnimation from "@/components/common/SplitTextAnimation";
-import { properties } from "@/data/properties";
+import { properties, commercials } from "@/data/properties";
+
+// Mix: apartment, commercial, apartment
+const featuredListings = [properties[0], commercials[0], properties[1]];
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination } from "swiper/modules";
 export default function Properties() {
@@ -27,11 +30,11 @@ export default function Properties() {
               data-preview={1}
               data-space={15}
             >
-              <div className="swiper-wrapper tf-layout-mobile-md md-col-2  lg-col-3 ">
-                {properties.slice(0,3).map((property, i) => (
-                  <div key={i} className="swiper-slide">
-                    <div className="box-house hover-img ">
-                      <div className="image-wrap">
+              <div className="swiper-wrapper tf-layout-mobile-md md-col-2  lg-col-3" style={{ alignItems: "stretch" }}>
+                {featuredListings.map((property, i) => (
+                  <div key={i} className="swiper-slide" style={{ height: "auto" }}>
+                    <div className="box-house hover-img" style={{ height: "100%", display: "flex", flexDirection: "column" }}>
+                      <div className="image-wrap" style={{ maxHeight: 280, overflow: "hidden" }}>
                         <Link href={`/property-detail-v1/${property.id}`}>
                           <Image
                             className="lazyload"
@@ -39,11 +42,12 @@ export default function Properties() {
                             src={property.imageSrc}
                             width={600}
                             height={401}
+                            style={{ objectFit: "cover", minHeight: 280, maxHeight: 280, width: "100%" }}
                           />
                         </Link>
                         <ul className="box-tag flex gap-8 ">
                           <li className="flat-tag text-4 bg-main fw-6 text_white">
-                            Featured
+                            {property.categories?.includes("Commercial") ? "Commercial" : "Featured"}
                           </li>
                           <li className="flat-tag text-4 bg-3 fw-6 text_white">
                             For Sale
@@ -60,7 +64,7 @@ export default function Properties() {
                           </a>
                         </div>
                       </div>
-                      <div className="content">
+                      <div className="content" style={{ flex: 1, display: "flex", flexDirection: "column" }}>
                         <h5 className="title">
                           <Link href={`/property-detail-v1/${property.id}`}>
                             {property.title}
@@ -70,19 +74,27 @@ export default function Properties() {
                           <i className="icon-location" /> {property.location}
                         </p>
                         <ul className="meta-list flex">
-                          <li className="text-1 flex">
-                            <span>{property.beds}</span>Beds
-                          </li>
-                          <li className="text-1 flex">
-                            <span>{property.baths}</span>Baths
-                          </li>
-                          <li className="text-1 flex">
-                            <span>{property.sqft}</span>Sqft
-                          </li>
+                          {property.beds ? (
+                            <>
+                              <li className="text-1 flex">
+                                <span>{property.beds}</span>Beds
+                              </li>
+                              <li className="text-1 flex">
+                                <span>{property.baths}</span>Baths
+                              </li>
+                              <li className="text-1 flex">
+                                <span>{property.sqYards || property.sqft}</span>{property.sqYards ? "Sq.Yd." : "Sqft"}
+                              </li>
+                            </>
+                          ) : (
+                            <li className="text-1 flex">
+                              <span>{property.area}</span>Area
+                            </li>
+                          )}
                         </ul>
-                        <div className="bot flex justify-between items-center">
+                        <div className="bot flex justify-between items-center" style={{ marginTop: "auto" }}>
                           <h5 className="price">
-                            ₹{property.price.toLocaleString()}
+                            ₹{property.price}
                           </h5>
                           <div className="wrap-btn flex">
                             <a
@@ -117,22 +129,23 @@ export default function Properties() {
               }}
               spaceBetween={15}
             >
-              {properties.slice(0,4).map((property, i) => (
+              {featuredListings.map((property, i) => (
                 <SwiperSlide key={i} className="swiper-slide">
                   <div className="box-house hover-img ">
-                    <div className="image-wrap">
-                      <Link href={`/property-detail-v1/₹{property.id}`}>
+                    <div className="image-wrap" style={{ maxHeight: 280, overflow: "hidden" }}>
+                      <Link href={`/property-detail-v1/${property.id}`}>
                         <Image
                           className="lazyload"
                           alt=""
                           src={property.imageSrc}
                           width={600}
                           height={401}
+                          style={{ objectFit: "cover", minHeight: 280, maxHeight: 280, width: "100%" }}
                         />
                       </Link>
                       <ul className="box-tag flex gap-8 ">
                         <li className="flat-tag text-4 bg-main fw-6 text_white">
-                          Featured
+                          {property.categories?.includes("Commercial") ? "Commercial" : "Featured"}
                         </li>
                         <li className="flat-tag text-4 bg-3 fw-6 text_white">
                           For Sale
@@ -159,19 +172,27 @@ export default function Properties() {
                         <i className="icon-location" /> {property.location}
                       </p>
                       <ul className="meta-list flex">
-                        <li className="text-1 flex">
-                          <span>{property.beds}</span>Beds
-                        </li>
-                        <li className="text-1 flex">
-                          <span>{property.baths}</span>Baths
-                        </li>
-                        <li className="text-1 flex">
-                          <span>{property.sqft}</span>Sqft
-                        </li>
+                        {property.beds ? (
+                          <>
+                            <li className="text-1 flex">
+                              <span>{property.beds}</span>Beds
+                            </li>
+                            <li className="text-1 flex">
+                              <span>{property.baths}</span>Baths
+                            </li>
+                            <li className="text-1 flex">
+                              <span>{property.sqYards || property.sqft}</span>{property.sqYards ? "Sq.Yd." : "Sqft"}
+                            </li>
+                          </>
+                        ) : (
+                          <li className="text-1 flex">
+                            <span>{property.area}</span>Area
+                          </li>
+                        )}
                       </ul>
                       <div className="bot flex justify-between items-center">
                         <h5 className="price">
-                          ₹{property.price.toLocaleString()}
+                          ₹{property.price}
                         </h5>
                         <div className="wrap-btn flex">
                           <a

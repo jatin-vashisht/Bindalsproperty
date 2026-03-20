@@ -18,8 +18,10 @@ export default function PropertyOverview({ property }) {
           {property.title}
         </div>
         <div className="price text-5 fw-6 text-color-heading">
-          {formatPrice(property.price)}{" "}
-          {/* <span className="h5 lh-30 fw-4 text-color-default"></span> */}
+          {typeof property.price === "string" && property.price.toLowerCase().includes("request")
+            ? property.price
+            : formatPrice(property.price)
+          }
         </div>
       </div>
       <div className="info flex justify-between">
@@ -29,15 +31,25 @@ export default function PropertyOverview({ property }) {
             {property.location}
           </p>
           <ul className="meta-list flex">
-            <li className="text-1 flex">
-              <span>{property.beds}</span>Bed
-            </li>
-            <li className="text-1 flex">
-              <span>{property.baths}</span>Bath
-            </li>
-            <li className="text-1 flex">
-              <span>{property.sqft}</span>Sqft
-            </li>
+            {property.beds && (
+              <li className="text-1 flex">
+                <span>{property.beds}</span>Bed
+              </li>
+            )}
+            {property.baths && (
+              <li className="text-1 flex">
+                <span>{property.baths}</span>Bath
+              </li>
+            )}
+            {property.area ? (
+              <li className="text-1 flex">
+                <span>{property.area}</span>Area
+              </li>
+            ) : (
+              <li className="text-1 flex">
+                <span>{property.sqYards || property.sqft}</span>{property.sqYards ? "Sq.Yd." : "Sqft"}
+              </li>
+            )}
           </ul>
         </div>
         <div className="action">
