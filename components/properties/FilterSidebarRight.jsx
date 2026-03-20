@@ -87,7 +87,7 @@ export default function FilterSidebarRight() {
             </fieldset>
             <fieldset className="checkbox-item style-1 mt-12">
               <label>
-                <span className="text-4">Townhouse</span>
+                <span className="text-4">Penthouse</span>
                 <input type="checkbox" />
                 <span className="btn-checkbox" />
               </label>

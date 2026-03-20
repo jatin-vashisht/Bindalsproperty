@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find /c/Users/Jatin/Desktop/bindals -type d -name *townhouse* -o -type d -name *town-house*)",
+      "Bash(ls -la /c/Users/Jatin/Desktop/bindals/app/\\\\\\(properties\\\\\\)/property/)",
+      "Bash(find /c/Users/Jatin/Desktop/bindals -type f \\\\\\(-name *.md -o -name *.txt -o -name *.yaml -o -name *.yml -o -name *.config.js \\\\\\))",
+      "Bash(grep -r townhouse /c/Users/Jatin/Desktop/bindals/app --include=*.js --include=*.jsx --include=*.ts --include=*.tsx)",
+      "Bash(find /c/Users/Jatin/Desktop/bindals -type f -path */app/* \\\\\\(-name page.js -o -name page.jsx -o -name page.ts -o -name page.tsx \\\\\\))",
+      "Bash(ls \"c:/Users/Jatin/Desktop/bindals/app/\\(properties\\)/property/\")",
+      "Bash(npx next:*)"
+    ]
+  }
+}

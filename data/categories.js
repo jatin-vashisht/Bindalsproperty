@@ -3,7 +3,7 @@ export const categories = [
   { href: '/property/villa', name: "Villa", icon: "icon-villa", isActive: false },
   { href: '/property/studio', name: "Studio", icon: "icon-studio", isActive: true },
   { href: '/property/office', name: "Office", icon: "icon-office1", isActive: false },
-  { href: '/property/townhouse', name: "Townhouse", icon: "icon-townhouse", isActive: false },
+  { href: '/property/penthouse', name: "Penthouse", icon: "icon-penhouse", isActive: false },
   { href: '/property/commercials', name: "Commercial", icon: "icon-commercial", isActive: false },
 ];
 
@@ -24,8 +24,8 @@ export const categories2 = [
     listings: "476 listings for sale",
   },
   {
-    icon: "icon-office1",
-    title: "Townhouse",
+    icon: "icon-penhouse",
+    title: "Penthouse",
     listings: "476 listings for sale",
   },
   {

@@ -2,10 +2,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import SplitTextAnimation from "@/components/common/SplitTextAnimation";
-import { properties, commercials } from "@/data/properties";
+import { properties, commercials, penthouses } from "@/data/properties";
 
-// Mix: apartment, commercial, apartment
-const featuredListings = [properties[0], commercials[0], properties[1]];
+// Mix: apartment, commercial, penthouse
+const featuredListings = [properties[0], commercials[0], penthouses[0]];
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination } from "swiper/modules";
 export default function Properties() {
@@ -47,7 +47,7 @@ export default function Properties() {
                         </Link>
                         <ul className="box-tag flex gap-8 ">
                           <li className="flat-tag text-4 bg-main fw-6 text_white">
-                            {property.categories?.includes("Commercial") ? "Commercial" : "Featured"}
+                            {property.categories?.includes("Commercial") ? "Commercial" : property.categories?.includes("Penthouse") ? "Penthouse" : "Featured"}
                           </li>
                           <li className="flat-tag text-4 bg-3 fw-6 text_white">
                             For Sale
@@ -145,7 +145,7 @@ export default function Properties() {
                       </Link>
                       <ul className="box-tag flex gap-8 ">
                         <li className="flat-tag text-4 bg-main fw-6 text_white">
-                          {property.categories?.includes("Commercial") ? "Commercial" : "Featured"}
+                          {property.categories?.includes("Commercial") ? "Commercial" : property.categories?.includes("Penthouse") ? "Penthouse" : "Featured"}
                         </li>
                         <li className="flat-tag text-4 bg-3 fw-6 text_white">
                           For Sale

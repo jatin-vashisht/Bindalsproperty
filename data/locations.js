@@ -41,10 +41,10 @@ export const locations2 = [
   {
     id: 1,
     imageSrc: "/images/section/location-9.jpg",
-    alt: "Townhouse",
+    alt: "Penthouse",
     width: 689,
     height: 467,
-    title: "Townhouse",
+    title: "Penthouse",
     propertiesCount: "2.491 Properties",
   },
   {
